@@ -27,8 +27,8 @@
 #define RAMPA_INTERVALO_MS 10U
 #define MUESTREO_MS 100UL
 #define ENVIO_MS 200UL
-#if DUTY_PERCENT > 95 || TIEMPO_SEGUNDOS < 1 || TIEMPO_SEGUNDOS > 300
-#error Duty permitido 0..95; tiempo 1..300 s
+#if DUTY_PERCENT > 90 || TIEMPO_SEGUNDOS < 1 || TIEMPO_SEGUNDOS > 300
+#error Duty permitido 0..90; tiempo 1..300 s
 #endif
 #if EXIGIR_SENSOR != 0 && EXIGIR_SENSOR != 1
 #error EXIGIR_SENSOR debe valer 0 o 1

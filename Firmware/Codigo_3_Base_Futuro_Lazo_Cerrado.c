@@ -7,7 +7,7 @@
 #if F_CPU != 16000000UL
 #error Este firmware requiere 16 MHz
 #endif
-#define MAX_DUTY 950U
+#define MAX_DUTY 900U
 #define MAX_SECONDS 300UL
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -390,7 +390,7 @@ static bool parse_run_field(const char *line, uint16_t *seconds, float *field_mT
 
 #define CONTROL_MIN_FIELD_MT 7.823333f
 #define CONTROL_MAX_FIELD_MT 71.916667f
-#define CONTROL_MAX_DUTY_X10 850U
+#define CONTROL_MAX_DUTY_X10 MAX_DUTY
 static float reference_mT;
 static uint32_t control_sample_sequence, control_time;
 

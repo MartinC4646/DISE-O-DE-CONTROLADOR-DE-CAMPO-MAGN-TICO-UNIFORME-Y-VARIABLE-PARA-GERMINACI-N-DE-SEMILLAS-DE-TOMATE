@@ -7,7 +7,7 @@
 #if F_CPU != 16000000UL
 #error Este firmware requiere 16 MHz
 #endif
-#define MAX_DUTY 950U
+#define MAX_DUTY 900U
 #define MAX_SECONDS 300UL
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -338,11 +338,11 @@ static int8_t fw_line(char *out, uint8_t capacity) {
 
 /* Calibracion experimental a 20 V: B (mT) = 0.7574 * D (%) + 8.1303. */
 static bool campo_a_duty(float campo_mT, uint16_t *duty_x10) {
-    /* Limite superior medido; por debajo de 8.1303 mT el modelo da duty negativo. */
-    if (!duty_x10 || !(campo_mT >= 8.1303f && campo_mT <= 71.916667f))
+    /* Limite de 90% por modelo: 76.2963 mT. */
+    if (!duty_x10 || !(campo_mT >= 8.1303f && campo_mT <= 76.2963f))
         return false;
     float duty = (campo_mT - 8.1303f) / 0.7574f;
-    if (!(duty >= 0.0f && duty <= 85.0f)) return false;
+    if (!(duty >= 0.0f && duty <= (float)MAX_DUTY / 10.0f)) return false;
     *duty_x10 = (uint16_t)(duty * 10.0f + 0.5f);
     return true;
 }

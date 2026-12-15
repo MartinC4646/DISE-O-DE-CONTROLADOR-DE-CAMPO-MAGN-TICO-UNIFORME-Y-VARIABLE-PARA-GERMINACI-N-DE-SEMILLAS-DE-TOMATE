@@ -44,3 +44,7 @@ Accionamiento manual para ensayos experimentales.
 Código 3
 
 Base de programación para la futura implementación del control en lazo cerrado.
+
+Code Python
+
+Script desarrollado en Python para el procesamiento y análisis de las mediciones experimentales del campo magnético. Permite calcular indicadores estadísticos de uniformidad y generar mapas de contorno 2D y representaciones tridimensionales (3D) de la distribución espacial del campo magnético en el plano de trabajo del electroimán.
